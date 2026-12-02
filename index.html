@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkFlow – Employee Task Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="logo">Work<span>Flow</span></h1>
+      <nav>
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="tasks">Tasks</button>
+        <button class="nav-btn" data-view="employees">Employees</button>
+        <button class="nav-btn" data-view="reports">Reports</button>
+      </nav>
+      <button id="resetBtn" class="btn-link">Reset demo data</button>
+    </aside>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="view active">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card"><p>Total Tasks</p><h3 id="statTotal">0</h3></div>
+          <div class="card"><p>To Do</p><h3 id="statTodo">0</h3></div>
+          <div class="card"><p>In Progress</p><h3 id="statProgress">0</h3></div>
+          <div class="card"><p>Completed</p><h3 id="statDone">0</h3></div>
+          <div class="card danger"><p>Overdue</p><h3 id="statOverdue">0</h3></div>
+        </div>
+        <div class="panel">
+          <h3>Overall Progress</h3>
+          <div class="bar"><div id="overallBar" class="bar-fill"></div></div>
+          <p id="overallText" class="muted"></p>
+        </div>
+        <div class="panel">
+          <h3>Upcoming Deadlines</h3>
+          <ul id="upcomingList" class="simple-list"></ul>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section id="tasks" class="view">
+        <h2>Tasks</h2>
+        <form id="taskForm" class="panel form-grid">
+          <input type="hidden" id="taskId">
+          <label>Title
+            <input type="text" id="taskTitle" required maxlength="80" placeholder="e.g. Prepare monthly report">
+          </label>
+          <label>Assign to
+            <select id="taskEmployee" required></select>
+          </label>
+          <label>Priority
+            <select id="taskPriority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label>Deadline
+            <input type="date" id="taskDeadline" required>
+          </label>
+          <label class="full">Description
+            <textarea id="taskDesc" rows="2" placeholder="Short details about the task"></textarea>
+          </label>
+          <div class="full actions">
+            <button type="submit" class="btn" id="taskSubmit">Add Task</button>
+            <button type="button" class="btn secondary hidden" id="taskCancel">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="filters">
+          <input type="text" id="searchBox" placeholder="Search tasks...">
+          <select id="filterStatus">
+            <option value="">All statuses</option>
+            <option>To Do</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+          <select id="filterEmployee"></select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th><th>Assigned To</th><th>Priority</th>
+                <th>Deadline</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="taskTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EMPLOYEES -->
+      <section id="employees" class="view">
+        <h2>Employees</h2>
+        <form id="empForm" class="panel form-grid">
+          <label>Name
+            <input type="text" id="empName" required maxlength="50" placeholder="Full name">
+          </label>
+          <label>Role
+            <input type="text" id="empRole" required maxlength="50" placeholder="e.g. Developer">
+          </label>
+          <div class="full actions">
+            <button type="submit" class="btn">Add Employee</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Tasks</th><th>Actions</th></tr></thead>
+            <tbody id="empTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="reports" class="view">
+        <h2>Reports</h2>
+        <div class="actions report-actions">
+          <button class="btn" id="exportCsv">Download CSV</button>
+          <button class="btn secondary" id="printReport">Print Report</button>
+        </div>
+        <p class="muted" id="reportDate"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee</th><th>Total</th><th>To Do</th><th>In Progress</th>
+                <th>Completed</th><th>Overdue</th><th>Completion</th>
+              </tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
